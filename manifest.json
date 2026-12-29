@@ -1,12 +1,11 @@
 {
-  "id": "/brood_voor_ellendigen/",
   "name": "Brood voor ellendigen",
   "short_name": "Brood",
-  "description": "Dagelijkse lezingen o.a. uit de Heidelbergse Catechismus en de Psalmen.",
+  "description": "Dagelijkse lezingen uit onder andere de Heidelbergse Catechismus en de Psalmen.",
   "lang": "nl",
   "dir": "ltr",
-  "start_url": "/brood_voor_ellendigen/",
-  "scope": "/brood_voor_ellendigen/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#f5f1e8",
@@ -15,16 +14,15 @@
     "books",
     "education"
   ],
-  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "type": "image/png",
       "sizes": "192x192",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
