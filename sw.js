@@ -1,12 +1,13 @@
 /* Service Worker voor Brood voor ellendigen.
    Deze service worker is beperkt tot de map /brood_voor_ellendigen/.
    Daardoor blijven andere websites en PWA's op hetzelfde GitHub Pages-domein gescheiden. */
-const CACHE_NAME = 'brood-voor-ellendigen-shell-v3';
+const CACHE_NAME = 'brood-voor-ellendigen-shell-v4';
 
 const APP_SHELL = [
   new URL('./', self.registration.scope).href,
   new URL('./index.html', self.registration.scope).href,
   new URL('./manifest.json', self.registration.scope).href,
+  new URL('./psalmberijming.js', self.registration.scope).href,
   new URL('./icon-192.png', self.registration.scope).href,
   new URL('./icon-512.png', self.registration.scope).href
 ];
