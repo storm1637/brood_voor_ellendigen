@@ -1,0 +1,28 @@
+{
+  "id": "/brood_voor_ellendigen/",
+  "name": "Brood voor ellendigen",
+  "short_name": "Brood",
+  "description": "Dagelijks leesrooster – Heidelbergse Catechismus en Psalmen.",
+  "lang": "nl-NL",
+  "dir": "ltr",
+  "start_url": "/brood_voor_ellendigen/",
+  "scope": "/brood_voor_ellendigen/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#f4f0e7",
+  "icons": [
+    {
+      "src": "/brood_voor_ellendigen/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brood_voor_ellendigen/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
