@@ -1,7 +1,7 @@
 /* Service Worker voor Brood voor ellendigen.
-   De scope blijft beperkt tot de map /brood/, zodat andere PWA's
+   De scope blijft beperkt tot de map /brood_voor_ellendigen/, zodat andere PWA's
    op hetzelfde GitHub Pages-domein hun eigen cache en Service Worker kunnen gebruiken. */
-const CACHE_NAME = 'brood-voor-ellendigen-shell-v2';
+const CACHE_NAME = 'brood-voor-ellendigen-shell-v3';
 const APP_SHELL = [
   new URL('./', self.registration.scope).href,
   new URL('./index.html', self.registration.scope).href,

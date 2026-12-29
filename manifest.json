@@ -1,32 +1,33 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
+  "id": "/brood_voor_ellendigen/",
   "name": "Brood voor ellendigen",
-  "orientation": "portrait",
-  "scope": "/",
   "short_name": "Brood",
-  "start_url": "https://storm1637.github.io/brood_voor_ellendigen/",
-  "theme_color": "#f4f0e7",
-  "icons": [
-    {
-      "src": "https://storm1637.github.io/brood_voor_ellendigen/icon-192.png",
-      "type": "image/png",
-      "sizes": "192x192",
-      "isSquare": true,
-      "isPng": true,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 192,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": true
-    }
-  ],
-  "id": "nl.storm1637.brood_voor_ellendigen",
   "description": "Dagelijkse lezingen o.a. uit de Heidelbergse Catechismus en de Psalmen.",
   "lang": "nl",
+  "dir": "ltr",
+  "start_url": "/brood_voor_ellendigen/",
+  "scope": "/brood_voor_ellendigen/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f1e8",
+  "theme_color": "#f4f0e7",
   "categories": [
-    "books &amp; reference"
+    "books",
+    "education"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    }
   ]
 }
