@@ -1,0 +1,88 @@
+name: Sign Brood voor ellendigen APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android Build Tools
+        run: sdkmanager "build-tools;36.0.0"
+
+      - name: Download the unsigned APK from the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p input
+          gh release download v1.0.0 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern "Brood-voor-ellendigen-unsigned.apk" \
+            --dir input
+          test -s "input/Brood-voor-ellendigen-unsigned.apk"
+
+      - name: Restore signing keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "Missing GitHub secret: ANDROID_KEYSTORE_BASE64"
+            exit 1
+          fi
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
+          test -s "$RUNNER_TEMP/upload-key.jks"
+          chmod 600 "$RUNNER_TEMP/upload-key.jks"
+
+      - name: Align and sign APK with v1, v2 and v3 signatures
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ]; then
+            echo "One or more signing secrets are missing. Check the repository Actions secrets."
+            exit 1
+          fi
+
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          "$BUILD_TOOLS/zipalign" -f -p 4 \
+            "input/Brood-voor-ellendigen-unsigned.apk" \
+            "$RUNNER_TEMP/Brood-voor-ellendigen-aligned.apk"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/upload-key.jks" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out "$RUNNER_TEMP/Brood-voor-ellendigen.apk" \
+            "$RUNNER_TEMP/Brood-voor-ellendigen-aligned.apk"
+
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs \
+            "$RUNNER_TEMP/Brood-voor-ellendigen.apk"
+
+      - name: Upload signed APK for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Brood-voor-ellendigen-signed-APK
+          path: ${{ runner.temp }}/Brood-voor-ellendigen.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Remove temporary private key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload-key.jks" "$RUNNER_TEMP/Brood-voor-ellendigen-aligned.apk"
