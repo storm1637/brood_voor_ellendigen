@@ -22,12 +22,14 @@ jobs:
       - name: Install Android Build Tools
         run: sdkmanager "build-tools;36.0.0"
 
-      - name: Download the unsigned APK from the GitHub Release
+      - name: Check release and download the unsigned APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p input
-          gh release download v1.0.0 \
+          echo "Checking release v1.0 and available assets..."
+          gh release view v1.0 --repo "$GITHUB_REPOSITORY" --json tagName,assets --jq '"Tag: " + .tagName + "\nAssets:\n" + ([.assets[].name] | join("\n"))'
+          gh release download v1.0 \
             --repo "$GITHUB_REPOSITORY" \
             --pattern "Brood-voor-ellendigen-unsigned.apk" \
             --dir input
